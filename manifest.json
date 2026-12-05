@@ -1,0 +1,53 @@
+{
+  "name": "qiaomu-3d",
+  "version": "0.1.0",
+  "owner": "向阳乔木",
+  "updated_at": "2026-12-05",
+  "status": "active",
+  "maturity_tier": "production",
+  "lifecycle_stage": "public-reusable",
+  "license": "GPL-3.0-or-later",
+  "upstream_inspiration": "https://github.com/wrong-nebula/forma",
+  "description": "一句话生成水密 3D 模型：内置 Forma 0.4.5 引擎（原生 macOS arm64 / Linux x86_64 / Linux aarch64 + Node WASM 兜底），严格水密校验、PNG 预览、GLB/STL/3MF/STEP/OBJ/SVG 导出，以及单文件 three.js 3D 展示网页生成。",
+  "bundled_engine": {
+    "name": "forma",
+    "version": "0.4.5",
+    "license": "GPL-3.0-or-later",
+    "source": "https://github.com/wrong-nebula/forma",
+    "source_commit": "afa9ca56b33616542f741b6ebda256ad27cc92d1",
+    "artifacts": {
+      "vendor/forma/native/darwin-arm64": "built locally with cargo build --release from source_commit (tag v0.4.5; stripped, ad-hoc signed)",
+      "vendor/forma/native/linux-x86_64": "GitHub Release v0.4.5 forma-linux-x86_64-musl.tar.gz",
+      "vendor/forma/native/linux-aarch64": "GitHub Release v0.4.5 forma-linux-aarch64-musl.tar.gz",
+      "vendor/forma/{bin,lib,wasm}": "npm package files at source_commit (forma-3d 0.4.5)",
+      "vendor/forma/native/linux-*/forma-mcp": "built from source_commit in rust:1-alpine (static musl); upstream releases ship no Linux forma-mcp"
+    }
+  },
+  "qiaomu_defaults": {
+    "language": "zh-CN-first",
+    "copyright": "Copyright (c) 向阳乔木",
+    "x": "https://x.com/vista8",
+    "github": "https://github.com/joeseesun/"
+  },
+  "source_evidence": {
+    "type": "runtime smoke test + visual inspection",
+    "fixtures": [
+      "6 examples (flange, enclosure, gears, bolt, mug, paper-plane) pass --strict on native darwin-arm64, node WASM, and native linux-aarch64 / linux-x86_64 (debian:stable-slim containers via OrbStack)",
+      "MCP tools/list returns eval, inspect, tx, export on every runtime",
+      "web viewer screenshot-checked in 3 themes with headless Chrome"
+    ],
+    "note": "Windows WASM path not executed (missing evidence); linux-x86_64 tested under Rosetta emulation"
+  },
+  "release_gates": {
+    "validate_skill": "required",
+    "trigger_eval": "required",
+    "skill_ir": "required",
+    "smoke_test": "required"
+  },
+  "trust_boundary": {
+    "network": "not required for modeling; viewer page loads three.js from CDN",
+    "credentials": "not required",
+    "file_access": "writes only user-chosen output paths",
+    "fact_policy": "report measured WT/NM/size/elapsed values; never bypass --strict"
+  }
+}

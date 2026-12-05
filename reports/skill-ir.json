@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.0.0-qiaomu-lite",
+  "generated_at": "2026-12-05",
+  "package": {
+    "name": "qiaomu-3d",
+    "version": "0.1.0",
+    "owner": "向阳乔木",
+    "maturity_tier": "production",
+    "lifecycle_stage": "public-reusable",
+    "upstream_inspiration": "https://github.com/wrong-nebula/forma",
+    "upstream_sync": {}
+  },
+  "intent": {
+    "description": "用内置的 Forma 引擎（纯 Rust 无头 3D 建模，原生 + WASM，已打包，无需安装 Blender）把一句话描述变成水密 3D 模型：参数化建模、自动水密校验、4 视图 PNG 渲染、导出 GLB/STL/3MF/STEP/OBJ/SVG 图纸，并一键生成可拖动旋转的 3D 网页。\n触发：用户说 做个 3D 模型、建模、生成 3D、3D 打印零件、画个齿轮/外壳/支架/螺栓/杯子/纸飞机、导出 STL/GLB/3MF/STEP、渲染 3D 预览图、做一个 3D 网页/3D 展示页、headless Blender 替代、create a 3D model, CAD part, mesh, render 3D, export glb/stl。\nExcludes: 照片/文字到写实角色或有机雕刻的 AI 生成（如 Meshy、TRELLIS）、编辑已有 Blender 工程或动画绑定、受力/有限元分析、纯 2D 图片生成。\n",
+    "job_to_be_done": "用内置的 Forma 引擎（纯 Rust 无头 3D 建模，原生 + WASM，已打包，无需安装 Blender）把一句话描述变成水密 3D 模型：参数化建模、自动水密校验、4 视图 PNG 渲染、导出 GLB/STL/3MF/STEP/OBJ/SVG 图纸，并一键生成可拖动旋转的 3D 网页。\n触发：用户说 做个 3D 模型、建模、生成 3D、3D 打印零件、画个齿轮/外壳/支架/螺栓/杯子/纸飞机、导出 STL/GLB/3MF/STEP、渲染 3D 预览图、做一个 3D 网页/3D 展示页、headless Blender 替代、create a 3D model, CAD part, mesh, render 3D, export glb/stl。\nExcludes: 照片/文字到写实角色或有机雕刻的 AI 生成（如 Meshy、TRELLIS）、编辑已有 Blender 工程或动画绑定、受力/有限元分析、纯 2D 图片生成。\n",
+    "target_users": [
+      "Qiaomu operator"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "exclusions": [],
+    "qiaomu_defaults": {
+      "language": "zh-CN-first",
+      "copyright": "Copyright (c) 向阳乔木",
+      "x": "https://x.com/vista8",
+      "github": "https://github.com/joeseesun/"
+    }
+  },
+  "triggers": {
+    "should_trigger": [
+      "做一个 3D 纸飞机渲染出来做一个网页",
+      "帮我建模一个带四个螺丝孔的安装支架，导出 STL",
+      "设计一对啮合齿轮，3D 打印用，单位 mm",
+      "生成一个陶瓷杯的 3D 模型，给我看预览图",
+      "画个 Arduino 外壳，导出 3mf",
+      "make a 3D model of a hex bolt and export glb",
+      "render a 3D preview of this enclosure design",
+      "把这个 3D 模型做成一个可以旋转查看的展示网页",
+      "不想装 Blender，用 headless 方式生成 3D 零件并导出 STEP 图纸"
+    ],
+    "should_not_trigger": [
+      "用这张照片生成一个写实人物 3D 模型",
+      "分析一下这个支架的受力情况",
+      "修改我 Blender 工程里的骨骼绑定动画",
+      "帮我画一张 2D 插画海报",
+      "把这个 MP4 转成 GIF"
+    ],
+    "near_neighbor": [
+      "推荐几款适合新手的 3D 打印机",
+      "用 Meshy 生成一个游戏角色模型",
+      "解释一下 STL 和 STEP 文件的区别",
+      "雕刻一个 3D 龙头模型"
+    ]
+  },
+  "workflow": {
+    "router_rules": [],
+    "compact_workflow": [],
+    "gate_ladder": [],
+    "output_contract": []
+  },
+  "resources": {
+    "references": [
+      "references/forma-pipe.md",
+      "references/modeling-playbook.md",
+      "references/web-viewer.md"
+    ],
+    "scripts": [
+      "scripts/make_viewer.py"
+    ],
+    "evals": [
+      "evals/trigger_cases.json"
+    ],
+    "reports": [
+      "reports/creation-handoff.md",
+      "reports/prior-art-candidates.json",
+      "reports/prior-art-research.md",
+      "reports/trigger-eval.json"
+    ]
+  },
+  "portability": {
+    "canonical_format": "agent-skills",
+    "adapter_targets": [
+      "openai",
+      "claude",
+      "generic",
+      "agent-skills-compatible"
+    ],
+    "activation": {
+      "mode": "manual",
+      "paths": [
+        "scripts/forma3d.sh",
+        "scripts/make_viewer.py",
+        "references/forma-pipe.md",
+        "references/modeling-playbook.md",
+        "references/web-viewer.md"
+      ]
+    },
+    "execution": {
+      "context": "inline",
+      "shell": "bash"
+    },
+    "trust": {
+      "source_tier": "bundled-gpl-binaries",
+      "remote_inline_execution": "forbid",
+      "remote_metadata_policy": "allow-metadata-only",
+      "generated_public_claims": "evidence-bound"
+    },
+    "permissions": {
+      "network": "none for modeling; the generated web page loads three.js from jsDelivr when opened",
+      "file_write": "writes .forma scripts and exports only to paths the user chooses; may copy a bundled binary to $TMPDIR when the skill directory is noexec",
+      "subprocess": "bundled Forma native binary or node + bundled WASM; optional headless Chrome for page screenshots",
+      "interactive": "avoid; ask only for unit/purpose when the request is ambiguous"
+    },
+    "degradation": {
+      "openai": "metadata-adapter",
+      "claude": "neutral-source-plus-adapter",
+      "generic": "neutral-source",
+      "agent-skills-compatible": "canonical-source"
+    }
+  },
+  "gates": {
+    "scaffold": [
+      "SKILL.md frontmatter",
+      "README hook and natural trigger examples",
+      "clear exclusions"
+    ],
+    "production": [
+      "agents/interface.yaml",
+      "evals/trigger_cases.json",
+      "scripts/smoke_test.sh passes on native and wasm runtimes",
+      "visual check of every example render and the web page screenshot",
+      "README troubleshooting, GPL notice and upstream credit"
+    ],
+    "library": [
+      "not selected"
+    ],
+    "governed": [
+      "not selected; no account, credential or paid-service action"
+    ]
+  },
+  "evidence_boundary": {
+    "generated_reports_are_evidence": true,
+    "planned_work_is_evidence": false,
+    "missing_external_or_human_evidence_label": "missing evidence",
+    "public_claim_policy": "claim only what local validation, install proof, human review, or provider-backed evidence actually supports"
+  }
+}

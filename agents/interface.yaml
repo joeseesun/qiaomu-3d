@@ -1,0 +1,59 @@
+interface:
+  display_name: "Qiaomu 3D"
+  short_description: "一句话生成水密 3D 模型：内置 Forma 引擎建模、校验、渲染、导出 GLB/STL/3MF/STEP，并生成 3D 展示网页"
+  default_prompt: "Use $qiaomu-3d to turn my description into a parametric Forma-Pipe script, build it with the bundled Forma engine via scripts/forma3d.sh in strict mode, check WT=ok NM=0 and the target size, look at the rendered previews before delivering, export the formats I need (always --scene for multi-part), and when I ask for a web page, build a single-file interactive viewer with scripts/make_viewer.py and screenshot-check it. Report file paths, measured stats and any intentional lint warnings."
+  examples:
+    - "做一个 3D 纸飞机渲染出来做一个网页"
+    - "帮我建模一个带四个螺丝孔的安装支架，导出 STL"
+    - "设计一对啮合齿轮，3D 打印用，单位 mm"
+    - "生成一个陶瓷杯的 3D 模型，给我看预览图"
+    - "把这个 3D 模型做成一个可以旋转查看的展示网页"
+    - "make a 3D model of a hex bolt and export glb"
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "claude"
+    - "generic"
+    - "agent-skills-compatible"
+  activation:
+    mode: "manual"
+    paths:
+      - "scripts/forma3d.sh"
+      - "scripts/make_viewer.py"
+      - "references/forma-pipe.md"
+      - "references/modeling-playbook.md"
+      - "references/web-viewer.md"
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "bundled-gpl-binaries"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+    generated_public_claims: "evidence-bound"
+  permissions:
+    network: "none for modeling; the generated web page loads three.js from jsDelivr when opened"
+    file_write: "writes .forma scripts and exports only to paths the user chooses; may copy a bundled binary to $TMPDIR when the skill directory is noexec"
+    subprocess: "bundled Forma native binary or node + bundled WASM; optional headless Chrome for page screenshots"
+    interactive: "avoid; ask only for unit/purpose when the request is ambiguous"
+  degradation:
+    openai: "metadata-adapter"
+    claude: "neutral-source-plus-adapter"
+    generic: "neutral-source"
+    agent-skills-compatible: "canonical-source"
+gates:
+  scaffold:
+    - "SKILL.md frontmatter"
+    - "README hook and natural trigger examples"
+    - "clear exclusions"
+  production:
+    - "agents/interface.yaml"
+    - "evals/trigger_cases.json"
+    - "scripts/smoke_test.sh passes on native and wasm runtimes"
+    - "visual check of every example render and the web page screenshot"
+    - "README troubleshooting, GPL notice and upstream credit"
+  library:
+    - "not selected"
+  governed:
+    - "not selected; no account, credential or paid-service action"
