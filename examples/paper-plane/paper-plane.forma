@@ -1,0 +1,26 @@
+# 纸飞机（经典飞镖折法），单位 mm，机头朝 +X，Z 向上。
+# 折纸用 sheet()：每个站位给一条截面折线（龙骨底 → 折痕 → 机翼 → 小翼尖），
+# 相邻站位连成曲面，再加厚成 0.4 mm 的水密薄片。
+# 左右两半各自生成（row(x, 1) / row(x, -1)），不用 mirror(y)：mirror 会把镜像副本并进同一个零件。
+# 机头处的截面不能缩到 0，否则加厚后自相交，所以 span/keel/wl 都留了最小值。
+units("mm")
+n = 15
+L = 280
+xt = -130
+def xs(i) = xt + L * i / (n - 1)
+def u(x) = (150 - x) / L
+def span(x) = 9 + 87 * u(x)
+def keel(x) = 4 + 24 * u(x)
+def wl(x) = 2.5 + 10.5 * u(x)
+dh = 9 * pi / 180
+up = 75 * pi / 180
+def wy(x) = (span(x) - wl(x)) * cos(dh)
+def wz(x) = (span(x) - wl(x)) * sin(dh)
+def row(x, s) = [(x, s * 1.2, -keel(x)), (x, s * 1.6, 0), (x, s * (1.6 + wy(x)), wz(x)), (x, s * (1.6 + wy(x) + wl(x) * cos(up)), wz(x) + wl(x) * sin(up))]
+left = sheet([row(xs(i), 1) for i in range(n)], t=0.4)
+  | mat("paper", color=(0.97, 0.96, 0.93), roughness=0.9, double_sided=true)
+  | rot(4, -5, 0)
+right = sheet([row(xs(i), -1) for i in range(n)], t=0.4)
+  | mat("paper_shade", color=(0.90, 0.92, 0.96), roughness=0.9, double_sided=true)
+  | rot(4, -5, 0)
+clearance(left, right)

@@ -1,0 +1,39 @@
+{
+  "recommended_threshold": 0.5,
+  "description_required_concepts": ["three_d", "action", "object", "format"],
+  "negative_patterns": [
+    "照片", "图生", "图片转", "写实", "人物", "角色", "雕刻", "sculpt", "meshy", "trellis",
+    "绑定", "骨骼", "动画工程", ".blend 工程", "blender 工程", "受力", "有限元", "fea",
+    "打印机", "推荐", "区别", "插画", "photo", "character"
+  ],
+  "positive_concepts": {
+    "three_d": ["3d", "三维", "立体", "建模", "mesh", "网格", "cad", "headless blender"],
+    "action": ["做", "做个", "做一个", "生成", "画", "画个", "建", "设计", "渲染", "导出", "打印", "展示", "create", "make", "model", "design", "render", "export", "generate", "print"],
+    "object": ["零件", "模型", "齿轮", "外壳", "支架", "螺栓", "螺丝", "杯子", "纸飞机", "法兰", "盒子", "物体", "part", "gear", "enclosure", "bracket", "bolt", "mug", "object"],
+    "format": ["stl", "glb", "3mf", "step", "obj", "预览", "预览图", "网页", "展示页", "图纸", "preview", "web page", "webpage", "blueprint"]
+  },
+  "should_trigger": [
+    {"text": "做一个 3D 纸飞机渲染出来做一个网页", "family": "model-to-web"},
+    {"text": "帮我建模一个带四个螺丝孔的安装支架，导出 STL", "family": "print-part"},
+    {"text": "设计一对啮合齿轮，3D 打印用，单位 mm", "family": "print-part"},
+    {"text": "生成一个陶瓷杯的 3D 模型，给我看预览图", "family": "render"},
+    {"text": "画个 Arduino 外壳，导出 3mf", "family": "print-part"},
+    {"text": "make a 3D model of a hex bolt and export glb", "family": "english"},
+    {"text": "render a 3D preview of this enclosure design", "family": "english"},
+    {"text": "把这个 3D 模型做成一个可以旋转查看的展示网页", "family": "web"},
+    {"text": "不想装 Blender，用 headless 方式生成 3D 零件并导出 STEP 图纸", "family": "blender-replacement"}
+  ],
+  "should_not_trigger": [
+    {"text": "用这张照片生成一个写实人物 3D 模型", "family": "photo-to-3d"},
+    {"text": "分析一下这个支架的受力情况", "family": "fea"},
+    {"text": "修改我 Blender 工程里的骨骼绑定动画", "family": "blender-project"},
+    {"text": "帮我画一张 2D 插画海报", "family": "2d-image"},
+    {"text": "把这个 MP4 转成 GIF", "family": "unrelated"}
+  ],
+  "near_neighbor": [
+    {"text": "推荐几款适合新手的 3D 打印机", "family": "shopping"},
+    {"text": "用 Meshy 生成一个游戏角色模型", "family": "ai-mesh-generation"},
+    {"text": "解释一下 STL 和 STEP 文件的区别", "family": "explain-formats"},
+    {"text": "雕刻一个 3D 龙头模型", "family": "sculpt"}
+  ]
+}
